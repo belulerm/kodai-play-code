@@ -777,7 +777,7 @@ serve(async (req) => {
 
           if (profile) {
             xpAwarded = challenge.xp_reward;
-            newXp = profile.xp_points + xpAwarded;
+            newXp = Number(profile.xp_points) + xpAwarded;
             newLevel = Math.floor(newXp / 200) + 1;
 
             await admin
