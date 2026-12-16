@@ -14,63 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      challenges: {
-        Row: {
-          created_at: string
-          description: string
-          description_en: string | null
-          description_sq: string | null
-          difficulty: string
-          expected_output: string
-          expected_output_en: string | null
-          expected_output_sq: string | null
-          id: string
-          initial_code: string
-          language: string | null
-          order_index: number
-          title: string
-          title_en: string | null
-          title_sq: string | null
-          xp_reward: number
-        }
-        Insert: {
-          created_at?: string
-          description: string
-          description_en?: string | null
-          description_sq?: string | null
-          difficulty?: string
-          expected_output?: string
-          expected_output_en?: string | null
-          expected_output_sq?: string | null
-          id?: string
-          initial_code?: string
-          language?: string | null
-          order_index?: number
-          title: string
-          title_en?: string | null
-          title_sq?: string | null
-          xp_reward?: number
-        }
-        Update: {
-          created_at?: string
-          description?: string
-          description_en?: string | null
-          description_sq?: string | null
-          difficulty?: string
-          expected_output?: string
-          expected_output_en?: string | null
-          expected_output_sq?: string | null
-          id?: string
-          initial_code?: string
-          language?: string | null
-          order_index?: number
-          title?: string
-          title_en?: string | null
-          title_sq?: string | null
-          xp_reward?: number
-        }
-        Relationships: []
-      }
       challenge_templates: {
         Row: {
           challenge_id: string
@@ -79,6 +22,7 @@ export type Database = {
           initial_code: string
           language: string
         }
+        ComputedFields: never
         Insert: {
           challenge_id: string
           created_at?: string
@@ -113,6 +57,7 @@ export type Database = {
           order_index: number
           stdin: string
         }
+        ComputedFields: never
         Insert: {
           challenge_id: string
           created_at?: string
@@ -141,6 +86,64 @@ export type Database = {
           },
         ]
       }
+      challenges: {
+        Row: {
+          created_at: string
+          description: string
+          description_en: string | null
+          description_sq: string | null
+          difficulty: string
+          expected_output: string
+          expected_output_en: string | null
+          expected_output_sq: string | null
+          id: string
+          initial_code: string
+          language: string
+          order_index: number
+          title: string
+          title_en: string | null
+          title_sq: string | null
+          xp_reward: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description: string
+          description_en?: string | null
+          description_sq?: string | null
+          difficulty?: string
+          expected_output?: string
+          expected_output_en?: string | null
+          expected_output_sq?: string | null
+          id?: string
+          initial_code?: string
+          language?: string
+          order_index?: number
+          title: string
+          title_en?: string | null
+          title_sq?: string | null
+          xp_reward?: number
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          description_en?: string | null
+          description_sq?: string | null
+          difficulty?: string
+          expected_output?: string
+          expected_output_en?: string | null
+          expected_output_sq?: string | null
+          id?: string
+          initial_code?: string
+          language?: string
+          order_index?: number
+          title?: string
+          title_en?: string | null
+          title_sq?: string | null
+          xp_reward?: number
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           age: number | null
@@ -154,6 +157,7 @@ export type Database = {
           username: string | null
           xp_points: number
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           created_at?: string
@@ -190,6 +194,7 @@ export type Database = {
           submitted_code: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           challenge_id: string
           completed_at?: string | null
@@ -224,6 +229,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -260,12 +266,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -289,11 +295,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -314,11 +320,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -339,11 +345,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -356,11 +362,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
