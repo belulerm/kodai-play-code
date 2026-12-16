@@ -26,7 +26,7 @@ export type Database = {
           expected_output_sq: string | null
           id: string
           initial_code: string
-          language: string
+          language: string | null
           order_index: number
           title: string
           title_en: string | null
@@ -44,7 +44,7 @@ export type Database = {
           expected_output_sq?: string | null
           id?: string
           initial_code?: string
-          language?: string
+          language?: string | null
           order_index?: number
           title: string
           title_en?: string | null
@@ -62,7 +62,7 @@ export type Database = {
           expected_output_sq?: string | null
           id?: string
           initial_code?: string
-          language?: string
+          language?: string | null
           order_index?: number
           title?: string
           title_en?: string | null
@@ -70,6 +70,76 @@ export type Database = {
           xp_reward?: number
         }
         Relationships: []
+      }
+      challenge_templates: {
+        Row: {
+          challenge_id: string
+          created_at: string
+          id: string
+          initial_code: string
+          language: string
+        }
+        Insert: {
+          challenge_id: string
+          created_at?: string
+          id?: string
+          initial_code?: string
+          language: string
+        }
+        Update: {
+          challenge_id?: string
+          created_at?: string
+          id?: string
+          initial_code?: string
+          language?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "challenge_templates_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "challenges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      challenge_test_cases: {
+        Row: {
+          challenge_id: string
+          created_at: string
+          expected_stdout: string
+          id: string
+          is_hidden: boolean
+          order_index: number
+          stdin: string
+        }
+        Insert: {
+          challenge_id: string
+          created_at?: string
+          expected_stdout: string
+          id?: string
+          is_hidden?: boolean
+          order_index?: number
+          stdin?: string
+        }
+        Update: {
+          challenge_id?: string
+          created_at?: string
+          expected_stdout?: string
+          id?: string
+          is_hidden?: boolean
+          order_index?: number
+          stdin?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "challenge_test_cases_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "challenges"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
